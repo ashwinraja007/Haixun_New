@@ -7,7 +7,7 @@ const FCL = () => {
   return (
     <ServiceDetailLayout
       serviceKey="fcl"
-      defaultHeroImage="/fclhero.jpg"
+      defaultHeroImage="/servicepagehero.jpg"
       defaultHeroTitle={t("services.fcl.title")}
       defaultHeroTagline={t("services.fcl.heroTagline")}
       defaultMainImage="/container.jpg"
