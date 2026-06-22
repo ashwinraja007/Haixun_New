@@ -52,7 +52,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const { toast } = useToast();
 
   // Check if user is admin or staff - simplified for now
-  const isAdmin = user?.email?.toLowerCase() === 'admin@haixun.co';
+  const isAdmin = user?.email?.toLowerCase() === 'admin@haixun.co' || localStorage.getItem('isAdminLoggedIn') === 'true';
   const isStaff = profile?.role === 'staff';
 
   // Fetch user profile - simplified since we don't have profiles table yet
@@ -69,8 +69,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // Check local storage for existing session/token
     const token = localStorage.getItem('authToken');
     const storedUser = localStorage.getItem('authUser');
+    const adminStatus = localStorage.getItem('isAdminLoggedIn');
     
-    if (token && storedUser) {
+    if (adminStatus === 'true') {
+      setUser({ id: 'admin', email: 'admin@haixun.co', role: 'admin' });
+    } else if (token && storedUser) {
       setSession(token);
       const parsedUser = JSON.parse(storedUser);
       setUser(parsedUser);
@@ -155,6 +158,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       localStorage.removeItem('authToken');
       localStorage.removeItem('authUser');
+      localStorage.removeItem('isAdminLoggedIn');
       setSession(null);
       setUser(null);
       setProfile(null);
